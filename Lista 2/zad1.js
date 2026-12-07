@@ -1,3 +1,4 @@
+const assert = require('assert').strict;
 const config1 = {
   fault: false,
   phases: [
@@ -78,3 +79,7 @@ function generateTimeline(config,cycles){
   }
   return timelineArray;
 }
+
+assert.deepEqual(generateTimeline(config1, 1), [5, 7, 11]);
+assert.deepEqual(generateTimeline(config1, -1), []);
+console.log("all tests passed")

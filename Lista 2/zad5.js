@@ -1,3 +1,4 @@
+const assert = require('assert').strict;
 const inventory = [];
 
 /**
@@ -67,3 +68,10 @@ function removeProduct(productName, quantity){
   }
 }
 
+assert.strictEqual(findProductIndex("flour"), -1);
+inventory.push({
+    name: 'flour',
+    quantity: 5
+})
+assert.strictEqual(findProductIndex('FlOuR'), 0)
+console.log('all tests passed');

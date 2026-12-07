@@ -1,3 +1,4 @@
+const assert = require('assert').strict;
 /**
  * Checks if provided word is a palindrome
  * 
@@ -84,3 +85,16 @@ function analyzeTexts(texts, phraseLength){
   }
   return analyzedArray;
 }
+
+assert.strictEqual(isPalindrome('kajak'), true);
+assert.strictEqual(isPalindrome('nieJest'), false);
+assert.deepEqual(findPalindromeBreaks(['aba', 'ab', 'baba']), [1, 2]);
+assert.deepEqual(findPalindromeBreaks([]), []);
+assert.deepEqual(findRepeatedPhrases(['tu', 'nic', 'nie', 'ma'], 2), [])
+assert.deepEqual(findRepeatedPhrases(['the', 'cat', 'sat', 'the', 'cat'], 2), [0, 3]);
+assert.deepEqual(analyzeTexts([], 0), []);
+assert.deepEqual(analyzeTexts([['the', 'cat', 'sat', 'the', 'cat'], ['aba', 'ab', 'baba']], 2), [
+  { palindromeBreaks: [ 0, 1, 2, 3, 4 ], repeatedPhrases: [ 0, 3 ] },
+  { palindromeBreaks: [ 1, 2 ], repeatedPhrases: [] }
+])
+console.log('all tests passed')

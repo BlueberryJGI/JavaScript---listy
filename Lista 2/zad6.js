@@ -1,3 +1,4 @@
+const assert = require('assert').strict;
 /**
  * creates an array with complimentary DNA sequence to provided sequence
  * 
@@ -20,9 +21,19 @@ function pairElement(dnaSequence){
                 break;
             case "G":
                 pairedArray.push(["G", "C"]);
+            default:
+                break;
             }
     }
     return pairedArray;
 }
 
-console.log(pairElement("CTCTA"));
+assert.deepEqual(pairElement("CTCTA"), [
+  [ 'C', 'G' ],
+  [ 'T', 'A' ],
+  [ 'C', 'G' ],
+  [ 'T', 'A' ],
+  [ 'A', 'T' ]
+]);
+assert.deepEqual(pairElement(""), []);
+console.log('All tests passed');

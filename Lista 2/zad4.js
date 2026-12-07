@@ -1,3 +1,4 @@
+const assert = require('assert').strict;
 /**
  * Inserts first array into second at specific index
  * 
@@ -13,4 +14,6 @@ function frankenSplice(arrayFirst, arraySecond, index){
   return copyOfSecondArray.concat(copyOfFirstArray, secondPartOfSecondArray);
 }
 
-console.log(frankenSplice([1,2,3], [4,5], 1));
+assert.deepEqual(frankenSplice([1,2,3], [4,5], 1), [4, 1, 2, 3, 5]);
+assert.deepEqual(frankenSplice([],[], 0), []);
+console.log("all tests passed")

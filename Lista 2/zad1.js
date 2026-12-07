@@ -30,6 +30,12 @@ const config4 = {
   phases: []
 };
 
+/**
+ * Runs trafic light sequence 
+ *
+ * @param {object} config - configuration of trafic light
+ * @param {number} cycles - number of cycles to repeat trafic light sequence, integer.
+ */
 function runSequence(config,cycles){
   if(config.phases.length === 0){
     console.log("No phases found");
@@ -51,6 +57,13 @@ function runSequence(config,cycles){
   }
 }
 
+/**
+ * Generates timeline of changing light timestamps
+ * 
+ * @param {object} config - configuration of trafic light
+ * @param {number} cycles - number of cycles to repeat trafic light sequence, integer.
+ * @returns {Array} timeline containing timestamps of trafic light changes
+ */
 function generateTimeline(config,cycles){
   let cumulativeDuration = 0;
   const timelineArray = [];

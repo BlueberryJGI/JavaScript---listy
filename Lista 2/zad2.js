@@ -1,3 +1,9 @@
+/**
+ * Checks if provided word is a palindrome
+ * 
+ * @param {string} word - word to be checked
+ * @returns {boolean} - indication (true/false) if word is a palindrome
+ */
 function isPalindrome(word){
   const wordArray = word.toLowerCase().split("");
   let isPalindromeFlag = true; 
@@ -10,7 +16,12 @@ function isPalindrome(word){
   return isPalindromeFlag;
 }
 
-
+/**
+ * Finds words in array that are NOT a palindrome
+ * 
+ * @param {Array} words - array of words to be checked
+ * @returns {Array} contains indexes of words in provided array that are not palindrome
+ */
 function findPalindromeBreaks(words){
   const wordsCount = words.length;
   const palindromeResultArray = [];
@@ -22,6 +33,13 @@ function findPalindromeBreaks(words){
   return palindromeResultArray;
 }
 
+/**
+ * finds repeated groups of word of declared length
+ * 
+ * @param {Array} words - array of words to analyze
+ * @param {number} phraseLength - length of groups to be analyzed
+ * @returns {Array} an array containing indexes of first and next beginning of repeting group
+ */
 function findRepeatedPhrases(words, phraseLength){
   const result = [];
   for (let i=0; i<(words.length - phraseLength); i++){
@@ -44,7 +62,14 @@ function findRepeatedPhrases(words, phraseLength){
   return result;
 }
 
-
+/**
+ * Merges multiple texts to analize through functions to find words that are not
+ * palindroms and repeated groups of words
+ * 
+ * @param {Array} texts - array of arrays containing word groups to be analyzed
+ * @param {number} phraseLength - length of groups to be analyzed
+ * @returns {Array}
+ */
 function analyzeTexts(texts, phraseLength){
   const analyzedArray = [];
   if (!texts.length || !phraseLength){
